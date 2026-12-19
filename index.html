@@ -130,7 +130,7 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
 <div id="app">
  <aside class="side">
   <div class="brand"><span id="logoSide"></span><span><b>LCZ ONE AI</b><span>স্টিকম্যান ভিডিও স্টুডিও</span></span></div>
-  <button class="navbtn on" data-nav="work" onclick="showView('work',this)"><span class="ic">🏠</span>হোম</button>
+  <button class="navbtn on" data-nav="home" onclick="showView('home',this)"><span class="ic">🏠</span>হোম</button>
   <button class="navbtn" onclick="newProject()"><span class="ic">➕</span>নতুন ভিডিও</button>
   <button class="navbtn" data-nav="projects" onclick="showView('projects',this)"><span class="ic">📁</span>আমার প্রজেক্ট</button>
   <button class="navbtn" data-nav="engines" onclick="showView('engines',this)"><span class="ic">⚙️</span>Engine Center</button>
@@ -142,8 +142,24 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
  </aside>
 
  <main class="main">
+  <!-- HOME VIEW -->
+  <section id="view-home">
+   <div class="card" style="text-align:center;padding:34px 20px">
+    <div id="logoHome"></div>
+    <h1 style="margin:10px 0 4px;color:var(--navy);font-size:26px">LCZ ONE AI</h1>
+    <p class="mut" style="margin:0 0 20px">বাংলা স্ক্রিপ্ট থেকে স্টিকম্যান অ্যানিমেশন ভিডিও বানান</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+     <button class="btn" style="font-size:17px;padding:14px 26px" onclick="newProject()">➕ নতুন ভিডিও বানান</button>
+     <button class="btn ghost" style="font-size:17px;padding:14px 26px" onclick="showView('projects')">📁 আমার প্রজেক্ট</button>
+     <button class="btn plain" style="font-size:17px;padding:14px 26px" onclick="showView('work')">▶ চলমান প্রজেক্ট চালিয়ে যান</button>
+    </div>
+   </div>
+   <h2 style="color:var(--navy);font-size:18px">সাম্প্রতিক প্রজেক্ট</h2>
+   <div id="homeProj"></div>
+  </section>
+
   <!-- WORK VIEW -->
-  <section id="view-work">
+  <section id="view-work" style="display:none">
    <div class="topbar"><span id="logoTop"></span><h1>দৃশ্য সাজান, ভিডিও বানান</h1><span class="tag g">GitHub Pages সংস্করণ</span><span style="margin-left:auto;display:flex;gap:8px"><button class="btn plain small" onclick="saveProject()">💾 সেভ</button><button class="btn plain small" onclick="showView('help')">❓ সাহায্য</button></span></div>
    <div class="steps" id="steps"></div>
    <div class="grid">
@@ -198,6 +214,10 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
       <textarea class="inp" id="jsonIn" rows="5" placeholder='{"scenes":[{"text":"আসসালামু আলাইকুম!","duration":3,"pose":"wave"}]}'></textarea>
       <div class="err" id="jsonErr"></div>
       <button class="btn" onclick="importJSON()">JSON থেকে দৃশ্য বানান</button>
+      <p class="mut" style="margin-top:12px">ফরম্যাট: <code>{"scenes":[{"text":"দৃশ্যের লেখা","duration":3.5,"pose":"wave","bg":"sky"}]}</code><br>
+      pose হতে পারে: wave, walk, run, jump, point, think, celebrate, sit, talk, sad, read<br>
+      bg হতে পারে: sky, sunset, night, mint, peach, lavender<br>
+      অজানা pose/bg দিলে তা বদলে দেওয়া হবে এবং সতর্কবার্তায় জানানো হবে।</p>
      </div>
 
      <!-- STEP 3 VOICE -->
@@ -319,7 +339,7 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
  </main>
 
  <nav class="bottomnav">
-  <button data-nav="work" class="on" onclick="showView('work',this)"><span class="ic">🏠</span>হোম</button>
+  <button data-nav="home" class="on" onclick="showView('home',this)"><span class="ic">🏠</span>হোম</button>
   <button onclick="newProject()"><span class="ic">➕</span>নতুন</button>
   <button data-nav="projects" onclick="showView('projects',this)"><span class="ic">📁</span>প্রজেক্ট</button>
   <button data-nav="engines" onclick="showView('engines',this)"><span class="ic">⚙️</span>Engine</button>
@@ -339,13 +359,15 @@ function logoSVG(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 1
 document.getElementById('logoAuth').innerHTML=logoSVG(76);
 document.getElementById('logoSide').innerHTML=logoSVG(40);
 document.getElementById('logoTop').innerHTML=logoSVG(38);
+document.getElementById('logoHome').innerHTML=logoSVG(92);
 
 /* ---------- utils ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 let toastT=null;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200);}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3500);}
+function clearToast(){clearTimeout(toastT);const t=$('toast');if(t)t.classList.remove('show');}
 function download(name,content,type){const b=new Blob([content],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},5000);toast('ফাইল নামানো হচ্ছে: '+name);}
 async function sha256(txt){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<txt.length;i++){const c=txt.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 'fb'+(h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');}
 const memStore={};let storeWarned=false;const store={get(k,d){try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v);}catch(e){}return k in memStore?memStore[k]:d;},set(k,v){memStore[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){if(!storeWarned){storeWarned=true;toast('এই ব্রাউজারে স্থায়ী সেভ হচ্ছে না (প্রাইভেট মোড/জায়গা শেষ) — কাজ এই সেশনেই থাকবে।');}}}};
@@ -381,20 +403,21 @@ function enterAs(user,name){
  store.set('lcz_session',{user:user,name:currentName});
  $('auth').style.display='none';$('app').style.display='block';$('loading').style.display='none';
  $('userChip').textContent=currentName+(user==='guest'?' (অতিথি)':'');
- loadDraft();renderAll();
+ loadDraft();renderAll();showView('home');
 }
 function logout(){store.set('lcz_session',null);stopPlay();location.reload();}
 
 /* ---------- project state ---------- */
-const POSES=[['wave','👋 হাত নাড়া'],['walk','🚶 হাঁটা'],['jump','🤸 লাফ'],['point','👉 দেখানো'],['think','🤔 ভাবা'],['celebrate','🎉 উদ্‌যাপন'],['sit','🧘 বসা'],['talk','🗣️ কথা বলা']];
+const POSES=[['wave','👋 হাত নাড়া'],['walk','🚶 হাঁটা'],['run','🏃 দৌড়'],['jump','🤸 লাফ'],['point','👉 দেখানো'],['think','🤔 ভাবা'],['celebrate','🎉 উদ্‌যাপন'],['sit','🧘 বসা'],['talk','🗣️ কথা বলা'],['sad','😢 দুঃখ'],['read','📖 পড়া']];
 const BGS=[['sky','আকাশ'],['sunset','সূর্যাস্ত'],['night','রাত'],['mint','সবুজ'],['peach','হালকা কমলা'],['lavender','বেগুনি']];
-function blankProject(){return{title:'',script:'',scriptUsed:'',scenes:[],capSize:34,capColor:'#ffffff',karaoke:true,music:true,tempo:2};}
+function blankProject(){return{title:'',script:'',scriptUsed:'',imported:false,scenes:[],capSize:34,capColor:'#ffffff',karaoke:true,music:true,tempo:2};}
 let P=blankProject(), step=1, route='aistudio';
 function draftKey(){return 'lcz_draft_'+(currentUser||'guest');}
 function projKey(){return 'lcz_projects_'+(currentUser||'guest');}
 function autosave(){syncFromUI(true);store.set(draftKey(),P);}
 function loadDraft(){const d=store.get(draftKey(),null);P=d&&Array.isArray(d.scenes)?Object.assign(blankProject(),d):blankProject();
  if(!P.scenes.length)P.scenes=[{text:'আসসালামু আলাইকুম! LCZ ONE AI-তে স্বাগতম।',dur:3.5,pose:'wave',bg:'sky'}];
+ if(P.imported){P.script=P.scenes.map(x=>x.text).join(' ');P.scriptUsed=P.script;}
  applyToUI();}
 function applyToUI(){$('projTitle').value=P.title||'';$('script').value=P.script||'';
  $('capSize').value=P.capSize;$('capSizeLab').textContent=bn(P.capSize);$('capColor').value=P.capColor;
@@ -405,31 +428,69 @@ function syncFromUI(quiet){P.title=$('projTitle').value;P.script=$('script').val
  P.music=$('musicOn').checked;P.tempo=+$('tempo').value;
  $('tempoLab').textContent=['','ধীর','মাঝারি','দ্রুত'][P.tempo]||'মাঝারি';
  if(!quiet){store.set(draftKey(),P);drawFrame();if(playing&&!exporting)startMusic(musicDest);}}
-function newProject(){if(!confirm('নতুন ভিডিও শুরু করবেন? সেভ না করা কাজ মুছে যাবে।'))return;
+function isDirty(){syncFromUI(true);
+ const isDefault=!P.title.trim()&&!P.script.trim()&&P.scenes.length<=1;
+ if(isDefault)return false;
+ const saved=store.get(projKey(),[]).find(x=>x.title===P.title);
+ if(saved&&JSON.stringify(saved.data.scenes)===JSON.stringify(P.scenes)&&saved.data.script===P.script)return false;
+ return true;}
+function newProject(){if(isDirty()&&!confirm('নতুন ভিডিও শুরু করবেন? সেভ না করা কাজ মুছে যাবে।'))return;
+ stopPlay();curT=0;
  P=blankProject();P.scenes=[{text:'আসসালামু আলাইকুম! LCZ ONE AI-তে স্বাগতম।',dur:3.5,pose:'wave',bg:'sky'}];
- applyToUI();store.set(draftKey(),P);showView('work');goStep(1);renderAll();toast('নতুন ভিডিও শুরু হয়েছে।');}
+ const va=$('voiceAudio');va.pause();va.removeAttribute('src');va.style.display='none';delete va.dataset.ready;
+ $('voiceStatus').textContent='এখনো কোনো ভয়েস যোগ হয়নি। রেকর্ড/আপলোড করা ভয়েস এই সেশনেই থাকে, প্রজেক্টে সেভ হয় না।';
+ $('jsonIn').value='';$('jsonErr').textContent='';$('exportBox').style.display='none';
+ applyToUI();store.set(draftKey(),P);showView('work');goStep(1);renderAll();toast('নতুন ভিডিও শুরু হয়েছে — স্ক্রিপ্ট লিখুন।');}
 
 /* ---------- navigation / steps ---------- */
 const STEPNAMES=['স্ক্রিপ্ট','দৃশ্য','ভয়েস','ক্যাপশন','এডিট','রেন্ডার','টাইমলাইন'];
 function renderSteps(){$('steps').innerHTML=STEPNAMES.map((s,i)=>'<button class="step'+(step===i+1?' on':step>i+1?' done':'')+'" onclick="goStep('+(i+1)+')"><span class="n">'+bn(i+1)+'</span>'+s+'</button>').join('');
  $('prevBtn').style.visibility=step===1?'hidden':'visible';
  $('nextBtn').style.visibility=step===7?'hidden':'visible';}
-function goStep(n){step=Math.min(7,Math.max(1,n));
+function goStep(n){clearToast();step=Math.min(7,Math.max(1,n));
  document.querySelectorAll('.panel').forEach(p=>p.style.display=+p.dataset.step===step?'block':'none');
  renderSteps();if(step===7)renderTimeline();updateTotals();autosave();}
 function stepMove(d){if(d>0&&step===1){syncFromUI(true);if(P.script.trim()&&P.script.trim()!==String(P.scriptUsed||'').trim()){genScenes();return;}}goStep(step+d);}
-function showView(v,btn){['work','projects','engines','help'].forEach(x=>$('view-'+x).style.display=x===v?'block':'none');
+function showView(v,btn){clearToast();['home','work','projects','engines','help'].forEach(x=>$('view-'+x).style.display=x===v?'block':'none');
  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));
+ if(v==='home')renderProjects('homeProj',5);
  if(v==='projects')renderProjects();if(v==='engines')renderEngines();window.scrollTo(0,0);}
 
 /* ---------- scenes ---------- */
 function demoScript(){$('script').value='আসসালামু আলাইকুম! আজ আমরা শিখব কীভাবে সহজে ভিডিও বানানো যায়। প্রথমে আপনার স্ক্রিপ্টটি লিখুন। তারপর প্রতিটি দৃশ্য সাজিয়ে নিন। নিজের ভয়েস রেকর্ড করে যোগ করুন। শেষে এক ক্লিকে ভিডিও ডাউনলোড করুন!';autosave();}
 function splitScript(txt){return txt.replace(/\r/g,'').replace(/([।.!?])\s+/g,'$1\n').split(/\n+/).map(s=>s.trim()).filter(Boolean);}
+function poseFor(t,i){
+ const rules=[
+  [/দৌড়|ছুট|রেস|স্পিড/,'run'],
+  [/আসসালামু|স্বাগতম|হ্যালো|ধন্যবাদ|বিদায়/,'wave'],
+  [/হাস|খুশি|জয়|জিত|অভিনন্দন|সফল|উৎসব/,'celebrate'],
+  [/কাঁদ|দুঃখ|মন খারাপ|কষ্ট|হারল/,'sad'],
+  [/খেল|লাফ|ঝাঁপ/,'jump'],
+  [/পড়|লিখ|বই|পড়াশোনা/,'read'],
+  [/ঘুম|বসল|বসে|বসুন/,'sit'],
+  [/উঠ|জাগ|শুরু কর/,'wave'],
+  [/ভাব|চিন্তা|কেন|কীভাবে|ভাবুন/,'think'],
+  [/দেখুন|দেখো|ওই যে|এই যে|লক্ষ্য/,'point'],
+  [/হাঁট|গেল|এসে|আসছে|আসল|যায়|চলল|চলে|ভ্রমণ/,'walk'],
+  [/কথা|বলল|বলুন|জিজ্ঞেস|শুনুন|বলছি/,'talk']
+ ];
+ for(const r of rules)if(r[0].test(t))return r[1];
+ return ['talk','point','think','wave'][i%4];}
+function bgFor(t,i){
+ const rules=[
+  [/রাত|চাঁদ|তারা|অন্ধকার/,'night'],
+  [/সূর্যাস্ত|সন্ধ্যা|গোধূলি/,'sunset'],
+  [/সকাল|সূর্য|আকাশ|মেঘ|বৃষ্টি|নদী|সমুদ্র/,'sky'],
+  [/মাঠ|গাছ|বাগান|সবুজ|গ্রাম|প্রকৃতি/,'mint'],
+  [/স্কুল|বাড়ি|ঘর|অফিস|দোকান|রুম/,'peach'],
+  [/ফুল|রঙিন|উৎসব|পার্টি/,'lavender']
+ ];
+ for(const r of rules)if(r[0].test(t))return r[1];
+ return ['sky','mint','peach','lavender'][i%4];}
 function genScenes(){syncFromUI(true);const parts=splitScript(P.script);
  if(!parts.length){toast('আগে স্ক্রিপ্ট লিখুন।');return;}
- const poses=['wave','talk','point','walk','think','celebrate'];
- P.scenes=parts.map((t,i)=>({text:t,dur:Math.max(2,Math.min(8,Math.round(t.split(/\s+/).length*0.45*2)/2)),pose:poses[i%poses.length],bg:BGS[i%BGS.length][0]}));
- P.scriptUsed=P.script;curT=0;renderAll();autosave();goStep(2);toast(bn(P.scenes.length)+'টি দৃশ্য তৈরি হয়েছে।');}
+ P.scenes=parts.map((t,i)=>({text:t,dur:Math.max(2,Math.min(8,Math.round(t.split(/\s+/).length*0.45*2)/2)),pose:poseFor(t,i),bg:bgFor(t,i)}));
+ P.scriptUsed=P.script;P.imported=false;curT=0;renderAll();autosave();goStep(2);toast(bn(P.scenes.length)+'টি দৃশ্য তৈরি হয়েছে।');}
 function renderScenes(){const el=$('sceneList');
  if(!P.scenes.length){el.innerHTML='<p class="mut">কোনো দৃশ্য নেই — স্ক্রিপ্ট ধাপ থেকে তৈরি করুন।</p>';return;}
  el.innerHTML=P.scenes.map((s,i)=>'<div class="scene"><b>দৃশ্য '+bn(i+1)+'</b>'
@@ -439,7 +500,9 @@ function renderScenes(){const el=$('sceneList');
  +'<select onchange="sceneEdit('+i+',\'bg\',this.value)">'+BGS.map(b=>'<option value="'+b[0]+'"'+(s.bg===b[0]?' selected':'')+'>'+b[1]+'</option>').join('')+'</select>'
  +'<button class="btn plain small" onclick="previewScene('+i+')">▶ দেখুন</button>'
  +'<button class="btn danger small" onclick="delScene('+i+')">মুছুন</button></div></div>').join('');}
-function sceneEdit(i,k,v){if(k==='dur')v=Math.max(1,Math.min(30,+v||3));P.scenes[i][k]=v;autosave();renderTimeline();updateTotals();drawFrame();}
+function sceneEdit(i,k,v){if(k==='dur')v=Math.max(1,Math.min(30,+v||3));P.scenes[i][k]=v;
+ if(k==='text'){P.script=P.scenes.map(x=>x.text).join(' ');P.scriptUsed=P.script;$('script').value=P.script;}
+ autosave();renderTimeline();updateTotals();drawFrame();}
 function addScene(){P.scenes.push({text:'নতুন দৃশ্যের লেখা এখানে লিখুন।',dur:3,pose:'talk',bg:'sky'});renderAll();autosave();}
 function delScene(i){P.scenes.splice(i,1);curT=0;renderAll();autosave();}
 function totalDur(){return P.scenes.reduce((a,s)=>a+(+s.dur||0),0);}
@@ -458,7 +521,7 @@ function pickRoute(r){route=r;document.querySelectorAll('#routes .route').forEac
 const SYS_PROMPT='তুমি LCZ ONE AI-এর দৃশ্য-পরিকল্পনাকারী। ব্যবহারকারীর বাংলা স্ক্রিপ্ট থেকে স্টিকম্যান অ্যানিমেশন ভিডিওর দৃশ্য বানাও।\n'
 +'নিয়ম:\n1. শুধু বৈধ JSON উত্তর দাও, অন্য কোনো লেখা নয়।\n'
 +'2. ফরম্যাট: {"scenes":[{"text":"দৃশ্যের বাংলা লেখা","duration":3.5,"pose":"wave","bg":"sky"}]}\n'
-+'3. pose শুধু এগুলোর একটি: wave, walk, jump, point, think, celebrate, sit, talk\n'
++'3. pose শুধু এগুলোর একটি: wave, walk, run, jump, point, think, celebrate, sit, talk, sad, read\n'
 +'4. bg শুধু এগুলোর একটি: sky, sunset, night, mint, peach, lavender\n'
 +'5. প্রতিটি দৃশ্য ২–৬ সেকেন্ড, লেখা স্ক্রিপ্টের ভাষা ও অর্থ হুবহু রাখো, ঘাটতি থাকলে পেশাদারভাবে পূরণ করো।\n';
 function masterPrompt(){syncFromUI(true);return 'নিচের স্ক্রিপ্ট থেকে LCZ ONE AI-এর জন্য দৃশ্যের JSON বানাও (সিস্টেম ফাইলের নিয়ম মেনে)।\n\nভিডিওর নাম: '+(P.title||'নামহীন')+'\n\nস্ক্রিপ্ট:\n'+(P.script||'(স্ক্রিপ্ট খালি — একটি ছোট পরিচিতি ভিডিওর দৃশ্য বানাও)')+'\n';}
@@ -476,10 +539,20 @@ function importJSON(){const raw=$('jsonIn').value.trim();const err=$('jsonErr');
  const arr=Array.isArray(data)?data:(data.scenes||data.drishyo||[]);
  if(!Array.isArray(arr)||!arr.length){err.textContent='JSON-এ scenes তালিকা পাওয়া যায়নি।';return;}
  const okPose=POSES.map(p=>p[0]),okBg=BGS.map(b=>b[0]);
- P.scenes=arr.map((s,i)=>({text:String(s.text||s.narration||s.caption||'দৃশ্য '+(i+1)),
+ const subs=[];
+ P.scenes=arr.map((s,i)=>{const bgv=s.bg||s.background;
+  if(s.pose&&!okPose.includes(s.pose))subs.push('pose "'+s.pose+'" → talk');
+  if(bgv&&!okBg.includes(bgv))subs.push('bg "'+bgv+'" → '+bgFor(String(s.text||''),i));
+  return{text:String(s.text||s.narration||s.caption||'দৃশ্য '+(i+1)),
   dur:Math.max(1,Math.min(30,parseFloat(s.duration)||parseFloat(s.dur)||3.5)),
-  pose:okPose.includes(s.pose)?s.pose:'talk',bg:okBg.includes(s.bg)?s.bg:BGS[i%BGS.length][0]}));
- P.scriptUsed=P.script;curT=0;renderAll();autosave();toast(bn(P.scenes.length)+'টি দৃশ্য JSON থেকে তৈরি হয়েছে।');}
+  pose:okPose.includes(s.pose)?s.pose:'talk',bg:okBg.includes(bgv)?bgv:bgFor(String(s.text||''),i)};});
+ if(data&&data.title&&!P.title.trim()){P.title=String(data.title);$('projTitle').value=P.title;}
+ P.script=P.scenes.map(x=>x.text).join(' ');P.scriptUsed=P.script;P.imported=true;
+ $('script').value=P.script;
+ curT=0;renderAll();autosave();
+ if(subs.length){err.textContent='সতর্কতা: অজানা মান বদলে দেওয়া হয়েছে — '+subs.join(', ');
+  toast(bn(P.scenes.length)+'টি দৃশ্য তৈরি হয়েছে। সতর্কতা: '+subs.join(', '));}
+ else toast(bn(P.scenes.length)+'টি দৃশ্য JSON থেকে তৈরি হয়েছে।');}
 
 /* ---------- canvas stage ---------- */
 const cv=$('stage'),ctx=cv.getContext('2d');
@@ -489,15 +562,17 @@ function sceneAt(t){let acc=0;for(let i=0;i<P.scenes.length;i++){const d=+P.scen
  if(t<acc+d||i===P.scenes.length-1)return{idx:i,scene:P.scenes[i],local:Math.max(0,t-acc),start:acc};acc+=d;}
  return{idx:0,scene:P.scenes[0]||{text:'',dur:3,pose:'wave',bg:'sky'},local:0,start:0};}
 function limb(x1,y1,x2,y2,w,col){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
-function drawStickman(cx,ground,pose,ph){
- const col='#12263a';let bob=Math.sin(ph*2)*4,x=cx,y=ground;
+function drawStickman(cx,ground,pose,ph,dark){
+ const col=dark?'#f1f5f9':'#12263a';let bob=Math.sin(ph*2)*4,x=cx,y=ground;
+ ctx.save();if(dark){ctx.shadowColor='rgba(125,211,252,0.95)';ctx.shadowBlur=18;}
  if(pose==='jump')bob=-Math.abs(Math.sin(ph*2.2))*70;
  if(pose==='walk')x=cx+Math.sin(ph*0.9)*55;
+ if(pose==='run')x=cx+Math.sin(ph*1.3)*70;
  const hipY=y-120+bob,shY=y-205+bob,headY=shY-48;
- ctx.fillStyle='#fff';ctx.strokeStyle=col;ctx.lineWidth=9;
+ ctx.fillStyle=dark?'#1e3a5f':'#fff';ctx.strokeStyle=col;ctx.lineWidth=9;
  ctx.beginPath();ctx.arc(x,headY,34,0,Math.PI*2);ctx.fill();ctx.stroke();
  // eyes + smile
- ctx.fillStyle=col;ctx.beginPath();ctx.arc(x-11,headY-4,3.6,0,7);ctx.arc(x+11,headY-4,3.6,0,7);ctx.fill();
+ ctx.fillStyle=dark?'#f1f5f9':col;ctx.beginPath();ctx.arc(x-11,headY-4,3.6,0,7);ctx.arc(x+11,headY-4,3.6,0,7);ctx.fill();
  ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,headY+6,13,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
  limb(x,shY+30,x,hipY,10,col); // torso
  const sw=Math.sin(ph*3)*26;
@@ -510,10 +585,16 @@ function drawStickman(cx,ground,pose,ph){
   case 'think':aL=[x-46,shY+82];aR=[x+24,headY+30];lL=[x-42,y];lR=[x+42,y];break;
   case 'celebrate':aL=[x-62,shY-52+Math.sin(ph*6)*14];aR=[x+62,shY-52-Math.sin(ph*6)*14];lL=[x-46,y];lR=[x+46,y];bob-=Math.abs(Math.sin(ph*3))*16;break;
   case 'sit':aL=[x-56,hipY+16];aR=[x+56,hipY+16];lL=[x-74,y];lR=[x+74,y];break;
+  case 'run':aL=[x-58,shY+64+sw*1.4];aR=[x+58,shY+64-sw*1.4];lL=[x-58+sw*1.5,y];lR=[x+58-sw*1.5,y];break;
+  case 'sad':aL=[x-44,shY+96];aR=[x+44,shY+96];lL=[x-38,y];lR=[x+38,y];break;
+  case 'read':aL=[x-30,hipY-6];aR=[x+30,hipY-6];lL=[x-74,y];lR=[x+74,y];break;
   default:aL=[x-54,shY+72+Math.sin(ph*4)*10];aR=[x+54,shY+72-Math.sin(ph*4)*10];lL=[x-42,y];lR=[x+42,y];
  }
  limb(x,shY+38,aL[0],aL[1],9,col);limb(x,shY+38,aR[0],aR[1],9,col);
  limb(x,hipY,lL[0],lL[1],10,col);limb(x,hipY,lR[0],lR[1],10,col);
+ if(pose==='read'){ctx.shadowBlur=0;ctx.fillStyle='#f59e0b';ctx.fillRect(x-34,hipY-34,68,44);
+  ctx.fillStyle='#fff';ctx.fillRect(x-30,hipY-30,27,36);ctx.fillRect(x+3,hipY-30,27,36);}
+ ctx.restore();
 }
 function wrapWords(text,maxW){const words=text.split(/\s+/).filter(Boolean);const lines=[];let cur=[];
  for(const w of words){const test=cur.concat(w).join(' ');
@@ -531,7 +612,10 @@ function drawCaption(scene,local){
  let wi=0;
  lines.forEach((line,li)=>{const lineW=ctx.measureText(line.join(' ')).width;let x=270-lineW/2;
   const y=boxY+18+size+li*lineH;
-  line.forEach(w=>{ctx.fillStyle=wi===active?'#fbbf24':(P.capColor||'#fff');
+  line.forEach(w=>{let cc=P.capColor||'#ffffff';
+   const m=/^#([0-9a-f]{6})$/i.exec(cc);
+   if(m){const n=parseInt(m[1],16),lum=0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255);if(lum<110)cc='#ffffff';}
+   ctx.fillStyle=wi===active?'#fbbf24':cc;
    ctx.fillText(w,x,y);x+=ctx.measureText(w+' ').width;wi++;});});
 }
 function drawFrame(){
@@ -547,13 +631,19 @@ function drawFrame(){
  if(scene.bg==='night'){ctx.fillStyle='#fff';for(let i=0;i<40;i++){ctx.fillRect((i*137)%540,(i*89)%420,3,3);}}
  ctx.fillStyle=bg[2];ctx.beginPath();ctx.ellipse(120,1010,380,190,0,Math.PI,0);ctx.fill();
  ctx.globalAlpha=0.55;ctx.beginPath();ctx.ellipse(470,1030,360,200,0,Math.PI,0);ctx.fill();ctx.globalAlpha=1;
- // title
- if(P.title){ctx.font='700 30px "Noto Sans Bengali",system-ui,sans-serif';ctx.fillStyle='#12263a';
-  ctx.textAlign='center';let tt=P.title.slice(0,40);while(tt.length>4&&ctx.measureText(tt).width>500)tt=tt.slice(0,-1);ctx.fillText(tt,270,64);ctx.textAlign='left';}
- drawStickman(270,760,scene.pose||'talk',curT*2.2);
+ // title (plate for contrast, clear of sun/moon)
+ const dark=scene.bg==='night';
+ if(P.title){ctx.font='700 30px "Noto Sans Bengali",system-ui,sans-serif';
+  let tt=P.title.slice(0,40);while(tt.length>4&&ctx.measureText(tt).width>440)tt=tt.slice(0,-1);
+  const tw=ctx.measureText(tt).width;
+  ctx.fillStyle=dark?'rgba(8,20,36,0.78)':'rgba(255,255,255,0.82)';
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(270-tw/2-16,22,tw+32,46,12);ctx.fill();}
+  else ctx.fillRect(270-tw/2-16,22,tw+32,46);
+  ctx.fillStyle=dark?'#ffffff':'#12263a';ctx.textAlign='center';ctx.fillText(tt,270,55);ctx.textAlign='left';}
+ drawStickman(270,760,scene.pose||'talk',curT*2.2,dark);
  drawCaption(scene,local);
  // watermark
- ctx.font='700 19px system-ui,sans-serif';ctx.fillStyle='rgba(18,38,58,0.55)';
+ ctx.font='700 19px system-ui,sans-serif';ctx.fillStyle=dark?'rgba(255,255,255,0.8)':'rgba(18,38,58,0.55)';
  ctx.fillText('LCZ ONE AI',20,44);
  const tot=totalDur();
  $('timeLab').textContent=curT.toFixed(1)+' / '+tot.toFixed(1)+'s';
@@ -681,8 +771,8 @@ function saveProject(){syncFromUI(true);
  if(i>=0)list[i]=rec;else list.unshift(rec);
  store.set(projKey(),list);store.set(draftKey(),P);
  toast(i>=0?'প্রজেক্ট আপডেট হয়েছে: '+P.title:'প্রজেক্ট সেভ হয়েছে: '+P.title);}
-function renderProjects(){const list=store.get(projKey(),[]);const el=$('projList');
- if(!list.length){el.innerHTML='<div class="card"><p class="mut">এখনো কোনো প্রজেক্ট সেভ হয়নি। টাইমলাইন ধাপে “প্রজেক্ট সেভ করুন” চাপুন।</p></div>';return;}
+function renderProjects(elId,limit){const all=store.get(projKey(),[]);const list=limit?all.slice(0,limit):all;const el=$(elId||'projList');
+ if(!list.length){el.innerHTML='<div class="card"><p class="mut">এখনো কোনো প্রজেক্ট সেভ হয়নি। “নতুন ভিডিও বানান” চাপ দিয়ে শুরু করুন, তারপর টাইমলাইন ধাপে সেভ করুন।</p></div>';return;}
  el.innerHTML=list.map((p,i)=>'<div class="proj"><div><b>'+esc(p.title)+'</b><br><span class="mut">'
   +bn((p.data.scenes||[]).length)+'টি দৃশ্য · সেভ: '+new Date(p.savedAt).toLocaleString('bn-BD')+'</span></div>'
   +'<div style="display:flex;gap:8px"><button class="btn small" onclick="openProject('+i+')">খুলুন</button>'
@@ -692,7 +782,7 @@ function openProject(i){const list=store.get(projKey(),[]);if(!list[i])return;
  curT=0;applyToUI();store.set(draftKey(),P);showView('work');goStep(2);renderAll();
  toast('প্রজেক্ট খুলেছে: '+P.title);}
 function delProject(i){if(!confirm('এই প্রজেক্ট মুছে ফেলবেন?'))return;
- const list=store.get(projKey(),[]);list.splice(i,1);store.set(projKey(),list);renderProjects();}
+ const list=store.get(projKey(),[]);list.splice(i,1);store.set(projKey(),list);renderProjects();renderProjects('homeProj',5);}
 
 /* ---------- Engine Center ---------- */
 const ENGINES=[
