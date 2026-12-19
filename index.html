@@ -9,7 +9,7 @@
 :root{--teal:#0e7c66;--teal2:#0a5f4f;--navy:#12263a;--orange:#f59e0b;--bg:#f6f8f7;--card:#fff;--line:#e2e8e5;--mut:#64748b;--ink:#17242e;--soft:#e8f4f1;--bad:#b91c1c}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
-button{font-family:inherit;cursor:pointer}input,textarea,select{font-family:inherit;font-size:15px}
+button{font-family:inherit;cursor:pointer}input,textarea,select{font-family:inherit;font-size:16px}
 a{color:var(--teal2)}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px}
 .btn:hover{background:var(--teal2)}.btn:disabled{opacity:.55;cursor:wait}
@@ -25,8 +25,8 @@ label.lab{display:block;font-weight:600;margin:12px 0 5px;font-size:14px}
 .card h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
 .card h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
 /* auth */
-#auth{position:fixed;inset:0;background:linear-gradient(160deg,#0a5f4f,#12263a);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
-.authbox{background:#fff;border-radius:20px;padding:28px 24px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#auth{position:fixed;inset:0;background:linear-gradient(160deg,#0a5f4f,#12263a);display:flex;align-items:flex-start;justify-content:center;padding:16px;z-index:50;overflow:auto}
+.authbox{margin:auto;background:#fff;border-radius:20px;padding:28px 24px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .authbox h1{font-size:24px;margin:8px 0 2px;color:var(--navy);text-align:center}
 .tabs{display:flex;background:var(--soft);border-radius:10px;padding:4px;margin:16px 0 6px}
 .tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:8px;font-weight:600;color:var(--mut)}
@@ -90,6 +90,9 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
 @media(max-width:900px){
  .side{display:none}.main{margin-left:0;padding:14px 14px 96px}
  .grid{grid-template-columns:1fr}.stagewrap{position:static;order:-1}
+ #stage{width:min(100%,calc(46vh*9/16));margin:0 auto}
+ .step{min-width:29%;font-size:12.5px;padding:7px 2px}
+ #toast{bottom:88px}
  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  .bottomnav button{flex:1;border:0;background:none;font-size:11.5px;color:var(--mut);padding:6px 2px;border-radius:8px}
  .bottomnav button .ic{display:block;font-size:18px}
@@ -141,7 +144,7 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
  <main class="main">
   <!-- WORK VIEW -->
   <section id="view-work">
-   <div class="topbar"><span id="logoTop"></span><h1>দৃশ্য সাজান, ভিডিও বানান</h1><span class="tag g">GitHub Pages সংস্করণ</span></div>
+   <div class="topbar"><span id="logoTop"></span><h1>দৃশ্য সাজান, ভিডিও বানান</h1><span class="tag g">GitHub Pages সংস্করণ</span><span style="margin-left:auto;display:flex;gap:8px"><button class="btn plain small" onclick="saveProject()">💾 সেভ</button><button class="btn plain small" onclick="showView('help')">❓ সাহায্য</button></span></div>
    <div class="steps" id="steps"></div>
    <div class="grid">
     <div id="panels">
@@ -203,7 +206,7 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
       <p class="mut">নিজের ভয়েস রেকর্ড/আপলোড করলে তা এক্সপোর্ট করা ভিডিওতে মিক্স হবে। ডিভাইস TTS শুধু প্রিভিউতে শোনা যাবে, ফাইলে বসবে না।</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
        <button class="btn" id="recBtn" onclick="toggleRec()">🎙️ রেকর্ড শুরু</button>
-       <label class="btn ghost" style="display:inline-block">⬆ অডিও আপলোড<input type="file" accept="audio/*" hidden onchange="voiceUpload(this)"></label>
+       <label class="btn ghost" style="display:inline-block">⬆ অডিও আপলোড<input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac" hidden onchange="voiceUpload(this)"></label>
        <button class="btn plain" onclick="ttsPreview()">🔊 TTS প্রিভিউ শুনুন</button>
       </div>
       <audio id="voiceAudio" controls style="width:100%;display:none"></audio>
@@ -216,7 +219,7 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
       <label class="lab" for="capSize">ক্যাপশনের আকার: <span id="capSizeLab">34</span></label>
       <input type="range" id="capSize" min="22" max="52" value="34" style="width:100%;accent-color:var(--teal)" oninput="capChange()">
       <label class="lab" for="capColor">ক্যাপশনের রং</label>
-      <input type="color" id="capColor" value="#ffffff" onchange="capChange()" style="width:70px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff">
+      <input type="color" id="capColor" value="#ffffff" oninput="capChange()" style="width:70px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff">
       <label class="lab"><input type="checkbox" id="karaoke" checked onchange="capChange()"> কারাওকে হাইলাইট (শব্দ ধরে ধরে রং বদলাবে)</label>
       <p class="mut">ডানদিকের প্রিভিউ চালিয়ে দেখুন ক্যাপশন কেমন দেখাচ্ছে।</p>
      </div>
@@ -343,16 +346,17 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 let toastT=null;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200);}
-function download(name,content,type){const b=new Blob([content],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
-async function sha256(txt){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){toast('সেভ করা যায়নি — ব্রাউজারের জায়গা শেষ হতে পারে।');}}};
+function download(name,content,type){const b=new Blob([content],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},5000);toast('ফাইল নামানো হচ্ছে: '+name);}
+async function sha256(txt){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<txt.length;i++){const c=txt.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 'fb'+(h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');}
+const memStore={};let storeWarned=false;const store={get(k,d){try{const v=localStorage.getItem(k);if(v!=null)return JSON.parse(v);}catch(e){}return k in memStore?memStore[k]:d;},set(k,v){memStore[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){if(!storeWarned){storeWarned=true;toast('এই ব্রাউজারে স্থায়ী সেভ হচ্ছে না (প্রাইভেট মোড/জায়গা শেষ) — কাজ এই সেশনেই থাকবে।');}}}};
 
 /* ---------- auth (device-only) ---------- */
 let authMode='login', currentUser=null, currentName='অতিথি';
 function authTab(m){authMode=m;$('tabLogin').classList.toggle('on',m==='login');$('tabSignup').classList.toggle('on',m==='signup');
  $('nameLab').style.display=m==='signup'?'block':'none';$('authName').style.display=m==='signup'?'block':'none';
  $('authGo').textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';$('authErr').textContent='';}
-async function authSubmit(){
+async function authSubmit(){const go=$('authGo');if(go.disabled)return;go.disabled=true;try{await authSubmitInner();}catch(e){$('authErr').textContent='কিছু একটা সমস্যা হয়েছে — আবার চেষ্টা করুন।';}go.disabled=false;}
+async function authSubmitInner(){
  const email=$('authEmail').value.trim().toLowerCase(), pass=$('authPass').value, name=$('authName').value.trim();
  const err=$('authErr');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='সঠিক ইমেইল দিন।';return;}
@@ -371,6 +375,7 @@ async function authSubmit(){
   enterAs(email,u.name);toast('লগইন হয়েছে।');
  }
 }
+['authEmail','authPass','authName'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')authSubmit();}));
 function enterAs(user,name){
  currentUser=user;currentName=name||user;
  store.set('lcz_session',{user:user,name:currentName});
@@ -383,7 +388,7 @@ function logout(){store.set('lcz_session',null);stopPlay();location.reload();}
 /* ---------- project state ---------- */
 const POSES=[['wave','👋 হাত নাড়া'],['walk','🚶 হাঁটা'],['jump','🤸 লাফ'],['point','👉 দেখানো'],['think','🤔 ভাবা'],['celebrate','🎉 উদ্‌যাপন'],['sit','🧘 বসা'],['talk','🗣️ কথা বলা']];
 const BGS=[['sky','আকাশ'],['sunset','সূর্যাস্ত'],['night','রাত'],['mint','সবুজ'],['peach','হালকা কমলা'],['lavender','বেগুনি']];
-function blankProject(){return{title:'',script:'',scenes:[],capSize:34,capColor:'#ffffff',karaoke:true,music:true,tempo:2};}
+function blankProject(){return{title:'',script:'',scriptUsed:'',scenes:[],capSize:34,capColor:'#ffffff',karaoke:true,music:true,tempo:2};}
 let P=blankProject(), step=1, route='aistudio';
 function draftKey(){return 'lcz_draft_'+(currentUser||'guest');}
 function projKey(){return 'lcz_projects_'+(currentUser||'guest');}
@@ -399,7 +404,7 @@ function syncFromUI(quiet){P.title=$('projTitle').value;P.script=$('script').val
  P.capSize=+$('capSize').value;P.capColor=$('capColor').value;P.karaoke=$('karaoke').checked;
  P.music=$('musicOn').checked;P.tempo=+$('tempo').value;
  $('tempoLab').textContent=['','ধীর','মাঝারি','দ্রুত'][P.tempo]||'মাঝারি';
- if(!quiet){store.set(draftKey(),P);drawFrame();}}
+ if(!quiet){store.set(draftKey(),P);drawFrame();if(playing&&!exporting)startMusic(musicDest);}}
 function newProject(){if(!confirm('নতুন ভিডিও শুরু করবেন? সেভ না করা কাজ মুছে যাবে।'))return;
  P=blankProject();P.scenes=[{text:'আসসালামু আলাইকুম! LCZ ONE AI-তে স্বাগতম।',dur:3.5,pose:'wave',bg:'sky'}];
  applyToUI();store.set(draftKey(),P);showView('work');goStep(1);renderAll();toast('নতুন ভিডিও শুরু হয়েছে।');}
@@ -412,23 +417,23 @@ function renderSteps(){$('steps').innerHTML=STEPNAMES.map((s,i)=>'<button class=
 function goStep(n){step=Math.min(7,Math.max(1,n));
  document.querySelectorAll('.panel').forEach(p=>p.style.display=+p.dataset.step===step?'block':'none');
  renderSteps();if(step===7)renderTimeline();updateTotals();autosave();}
-function stepMove(d){goStep(step+d);}
+function stepMove(d){if(d>0&&step===1){syncFromUI(true);if(P.script.trim()&&P.script.trim()!==String(P.scriptUsed||'').trim()){genScenes();return;}}goStep(step+d);}
 function showView(v,btn){['work','projects','engines','help'].forEach(x=>$('view-'+x).style.display=x===v?'block':'none');
  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));
  if(v==='projects')renderProjects();if(v==='engines')renderEngines();window.scrollTo(0,0);}
 
 /* ---------- scenes ---------- */
 function demoScript(){$('script').value='আসসালামু আলাইকুম! আজ আমরা শিখব কীভাবে সহজে ভিডিও বানানো যায়। প্রথমে আপনার স্ক্রিপ্টটি লিখুন। তারপর প্রতিটি দৃশ্য সাজিয়ে নিন। নিজের ভয়েস রেকর্ড করে যোগ করুন। শেষে এক ক্লিকে ভিডিও ডাউনলোড করুন!';autosave();}
-function splitScript(txt){return txt.replace(/\r/g,'').split(/(?<=[।.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);}
+function splitScript(txt){return txt.replace(/\r/g,'').replace(/([।.!?])\s+/g,'$1\n').split(/\n+/).map(s=>s.trim()).filter(Boolean);}
 function genScenes(){syncFromUI(true);const parts=splitScript(P.script);
  if(!parts.length){toast('আগে স্ক্রিপ্ট লিখুন।');return;}
  const poses=['wave','talk','point','walk','think','celebrate'];
  P.scenes=parts.map((t,i)=>({text:t,dur:Math.max(2,Math.min(8,Math.round(t.split(/\s+/).length*0.45*2)/2)),pose:poses[i%poses.length],bg:BGS[i%BGS.length][0]}));
- curT=0;renderAll();autosave();goStep(2);toast(bn(P.scenes.length)+'টি দৃশ্য তৈরি হয়েছে।');}
+ P.scriptUsed=P.script;curT=0;renderAll();autosave();goStep(2);toast(bn(P.scenes.length)+'টি দৃশ্য তৈরি হয়েছে।');}
 function renderScenes(){const el=$('sceneList');
  if(!P.scenes.length){el.innerHTML='<p class="mut">কোনো দৃশ্য নেই — স্ক্রিপ্ট ধাপ থেকে তৈরি করুন।</p>';return;}
  el.innerHTML=P.scenes.map((s,i)=>'<div class="scene"><b>দৃশ্য '+bn(i+1)+'</b>'
- +'<textarea rows="2" onchange="sceneEdit('+i+',\'text\',this.value)">'+esc(s.text)+'</textarea>'
+ +'<textarea rows="2" oninput="sceneEdit('+i+',\'text\',this.value)">'+esc(s.text)+'</textarea>'
  +'<div class="row"><label>সময় (সেকেন্ড) <input type="number" min="1" max="30" step="0.5" value="'+s.dur+'" onchange="sceneEdit('+i+',\'dur\',this.value)"></label>'
  +'<select onchange="sceneEdit('+i+',\'pose\',this.value)">'+POSES.map(p=>'<option value="'+p[0]+'"'+(s.pose===p[0]?' selected':'')+'>'+p[1]+'</option>').join('')+'</select>'
  +'<select onchange="sceneEdit('+i+',\'bg\',this.value)">'+BGS.map(b=>'<option value="'+b[0]+'"'+(s.bg===b[0]?' selected':'')+'>'+b[1]+'</option>').join('')+'</select>'
@@ -443,7 +448,7 @@ function renderTimeline(){let acc=0;const cur=sceneAt(curT).idx;
  $('timeline').innerHTML=P.scenes.map((s,i)=>{const st=acc;acc+=+s.dur;
   return '<div class="tlblock'+(i===cur?' on':'')+'" style="width:'+Math.max(86,s.dur*34)+'px" onclick="jumpTo('+st+')"><b>'+bn(i+1)+' · '+bn(s.dur)+'s</b><br>'+esc(s.text.slice(0,42))+'</div>';}).join('')
   ||'<p class="mut">দৃশ্য নেই।</p>';}
-function previewScene(i){let t=0;for(let k=0;k<i;k++)t+=+P.scenes[k].dur;jumpTo(t);startPlay();}
+function previewScene(i){if(exporting){toast('এক্সপোর্ট চলছে — শেষ হওয়া পর্যন্ত অপেক্ষা করুন।');return;}let t=0;for(let k=0;k<i;k++)t+=+P.scenes[k].dur;jumpTo(t);startPlay();}
 function jumpTo(t){curT=Math.max(0,Math.min(totalDur()-0.01,t));drawFrame();renderTimeline();}
 
 /* ---------- AI handoff ---------- */
@@ -459,21 +464,22 @@ const SYS_PROMPT='তুমি LCZ ONE AI-এর দৃশ্য-পরিকল
 function masterPrompt(){syncFromUI(true);return 'নিচের স্ক্রিপ্ট থেকে LCZ ONE AI-এর জন্য দৃশ্যের JSON বানাও (সিস্টেম ফাইলের নিয়ম মেনে)।\n\nভিডিওর নাম: '+(P.title||'নামহীন')+'\n\nস্ক্রিপ্ট:\n'+(P.script||'(স্ক্রিপ্ট খালি — একটি ছোট পরিচিতি ভিডিওর দৃশ্য বানাও)')+'\n';}
 function dlSystem(){download('lcz-one-ai-system-prompt.txt',SYS_PROMPT);}
 function dlMaster(){download('lcz-one-ai-master-prompt.txt',masterPrompt());}
-function dlBoth(){dlSystem();setTimeout(dlMaster,500);
- const url=route==='claude'?'https://claude.ai/':route==='aistudio'?'https://aistudio.google.com/':'https://chatgpt.com/';
- setTimeout(()=>window.open(url,'_blank','noopener'),900);
- toast('দুটি ফাইল নামল — AI চ্যাটে দুটোই দিন।');}
+function dlBoth(){if(route==='local'){toast('AI ছাড়া পথ বেছেছেন — উপরের দৃশ্য দিয়েই ভিডিও হবে।');return;}
+ const url=route==='claude'?'https://claude.ai/':'https://aistudio.google.com/';
+ const w=window.open(url,'_blank','noopener');
+ dlSystem();setTimeout(dlMaster,600);
+ toast(w?'দুটি ফাইল নামল — খোলা AI চ্যাটে দুটোই দিন।':'দুটি ফাইল নামল — উপরের লিংক থেকে AI খুলে ফাইল দুটি দিন।');}
 function importJSON(){const raw=$('jsonIn').value.trim();const err=$('jsonErr');err.textContent='';
  if(!raw){err.textContent='আগে JSON বসান।';return;}
- let data;try{data=JSON.parse(raw.replace(/^```(?:json)?/i,'').replace(/```$/,''));}
+ let data;try{let t=raw.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();const a=t.search(/[{\[]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(a>0&&b>a)t=t.slice(a,b+1);data=JSON.parse(t);}
  catch(e){err.textContent='JSON পড়া যায়নি — AI-এর পুরো উত্তরটা ঠিকমতো কপি হয়েছে কি না দেখুন।';return;}
  const arr=Array.isArray(data)?data:(data.scenes||data.drishyo||[]);
  if(!Array.isArray(arr)||!arr.length){err.textContent='JSON-এ scenes তালিকা পাওয়া যায়নি।';return;}
  const okPose=POSES.map(p=>p[0]),okBg=BGS.map(b=>b[0]);
  P.scenes=arr.map((s,i)=>({text:String(s.text||s.narration||s.caption||'দৃশ্য '+(i+1)),
-  dur:Math.max(1,Math.min(30,+s.duration||+s.dur||3.5)),
+  dur:Math.max(1,Math.min(30,parseFloat(s.duration)||parseFloat(s.dur)||3.5)),
   pose:okPose.includes(s.pose)?s.pose:'talk',bg:okBg.includes(s.bg)?s.bg:BGS[i%BGS.length][0]}));
- curT=0;renderAll();autosave();toast(bn(P.scenes.length)+'টি দৃশ্য JSON থেকে তৈরি হয়েছে।');}
+ P.scriptUsed=P.script;curT=0;renderAll();autosave();toast(bn(P.scenes.length)+'টি দৃশ্য JSON থেকে তৈরি হয়েছে।');}
 
 /* ---------- canvas stage ---------- */
 const cv=$('stage'),ctx=cv.getContext('2d');
@@ -514,8 +520,8 @@ function wrapWords(text,maxW){const words=text.split(/\s+/).filter(Boolean);cons
   if(ctx.measureText(test).width>maxW&&cur.length){lines.push(cur);cur=[w];}else cur.push(w);}
  if(cur.length)lines.push(cur);return{words:words,lines:lines};}
 function drawCaption(scene,local){
- const size=P.capSize||34;ctx.font='700 '+size+'px "Noto Sans Bengali",system-ui,sans-serif';
- const {words,lines}=wrapWords(scene.text||'',470);
+ let size=P.capSize||34;let words,lines;
+ for(;;){ctx.font='700 '+size+'px "Noto Sans Bengali",system-ui,sans-serif';({words,lines}=wrapWords(scene.text||'',470));if(lines.length<=4||size<=18)break;size-=3;}
  const lineH=size*1.35,boxH=lines.length*lineH+30,boxY=960-boxH-26;
  ctx.fillStyle='rgba(10,25,40,0.72)';
  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(18,boxY,504,boxH,16);ctx.fill();}
@@ -543,7 +549,7 @@ function drawFrame(){
  ctx.globalAlpha=0.55;ctx.beginPath();ctx.ellipse(470,1030,360,200,0,Math.PI,0);ctx.fill();ctx.globalAlpha=1;
  // title
  if(P.title){ctx.font='700 30px "Noto Sans Bengali",system-ui,sans-serif';ctx.fillStyle='#12263a';
-  ctx.textAlign='center';ctx.fillText(P.title.slice(0,34),270,64);ctx.textAlign='left';}
+  ctx.textAlign='center';let tt=P.title.slice(0,40);while(tt.length>4&&ctx.measureText(tt).width>500)tt=tt.slice(0,-1);ctx.fillText(tt,270,64);ctx.textAlign='left';}
  drawStickman(270,760,scene.pose||'talk',curT*2.2);
  drawCaption(scene,local);
  // watermark
@@ -553,7 +559,7 @@ function drawFrame(){
  $('timeLab').textContent=curT.toFixed(1)+' / '+tot.toFixed(1)+'s';
  if(document.activeElement!==$('seek'))$('seek').value=tot?Math.round(curT/tot*1000):0;
 }
-function seekTo(v){curT=totalDur()*(+v/1000);drawFrame();renderTimeline();}
+function seekTo(v){curT=totalDur()*(+v/1000);const va=$('voiceAudio');if(va.src&&va.dataset.ready&&isFinite(va.duration)){try{va.currentTime=Math.min(curT,va.duration);}catch(e){}}drawFrame();renderTimeline();}
 
 /* ---------- music (generated) ---------- */
 let audioCtx=null,musicTimer=null,musicDest=null,noteIdx=0;
@@ -580,37 +586,38 @@ function startPlay(){if(playing)return;if(curT>=totalDur()-0.05)curT=0;
  if(va.src&&va.dataset.ready){try{va.currentTime=Math.min(curT,va.duration||curT);va.play().catch(()=>{});}catch(e){}}
  const tick=ts=>{if(!playing)return;curT+=(ts-lastTs)/1000;lastTs=ts;
   if(curT>=totalDur()){curT=totalDur();drawFrame();stopPlay();renderTimeline();return;}
-  drawFrame();rafId=requestAnimationFrame(tick);};
+  drawFrame();const ci=sceneAt(curT).idx;if(ci!==startPlay._ci){startPlay._ci=ci;renderTimeline();}rafId=requestAnimationFrame(tick);};
  rafId=requestAnimationFrame(tick);}
 function stopPlay(){playing=false;$('playBtn').textContent='▶ চালান';
  if(rafId)cancelAnimationFrame(rafId);stopMusic();
  const va=$('voiceAudio');if(va.src)va.pause();}
-function togglePlay(){playing?stopPlay():startPlay();}
+function togglePlay(){if(exporting){toast('এক্সপোর্ট চলছে — শেষ হওয়া পর্যন্ত অপেক্ষা করুন।');return;}playing?stopPlay():startPlay();}
 
 /* ---------- voice ---------- */
 let recStream=null,recorder=null,recChunks=[];
 async function toggleRec(){
  if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){toast('এই ব্রাউজারে রেকর্ড করা যাচ্ছে না — অডিও আপলোড করুন।');return;}
  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true});}
  catch(e){toast('মাইক পাওয়া যায়নি — ব্রাউজারে অনুমতি দিন।');return;}
- recChunks=[];recorder=new MediaRecorder(recStream);
+ recChunks=[];try{recorder=new MediaRecorder(recStream);}catch(e){recStream.getTracks().forEach(t=>t.stop());toast('রেকর্ডার চালু হয়নি — অডিও আপলোড করুন।');return;}
  recorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};
  recorder.onstop=()=>{recStream.getTracks().forEach(t=>t.stop());
   setVoice(URL.createObjectURL(new Blob(recChunks,{type:recorder.mimeType||'audio/webm'})),'রেকর্ড করা ভয়েস যোগ হয়েছে — এক্সপোর্টে মিক্স হবে।');
   $('recBtn').textContent='🎙️ রেকর্ড শুরু';};
  recorder.start();$('recBtn').textContent='⏹ রেকর্ড থামান';toast('রেকর্ড হচ্ছে… বলুন।');
 }
-function voiceUpload(inp){const f=inp.files[0];if(!f)return;
+function voiceUpload(inp){const f=inp.files[0];inp.value='';if(!f)return;
  setVoice(URL.createObjectURL(f),'আপলোড করা ভয়েস যোগ হয়েছে: '+f.name);}
 function setVoice(url,msg){const va=$('voiceAudio');va.src=url;va.style.display='block';va.dataset.ready='1';
  $('voiceStatus').textContent=msg;}
 function ttsPreview(){syncFromUI(true);const text=P.scenes.map(s=>s.text).join(' ');
  if(!text){toast('দৃশ্য নেই।');return;}
  if(!('speechSynthesis' in window)){toast('এই ব্রাউজারে TTS নেই।');return;}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.rate=0.95;
+ speechSynthesis.cancel();
  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('bn'));
- if(v)u.voice=v;speechSynthesis.speak(u);
- toast('TTS প্রিভিউ চলছে (ফাইলে বসবে না)।');}
+ P.scenes.forEach(s=>{const u=new SpeechSynthesisUtterance(s.text);u.lang='bn-BD';u.rate=0.95;if(v)u.voice=v;speechSynthesis.speak(u);});
+ toast(v?'TTS প্রিভিউ চলছে (ফাইলে বসবে না)।':'TTS প্রিভিউ চলছে — এই ফোনে বাংলা ভয়েস নেই, উচ্চারণ ভুল হতে পারে।');}
 
 /* ---------- export ---------- */
 let exporting=false;
@@ -621,22 +628,30 @@ async function exportVideo(){
  exporting=true;stopPlay();curT=0;drawFrame();
  const btn=$('exportBtn');btn.disabled=true;btn.textContent='রেকর্ড হচ্ছে…';
  $('exportBox').style.display='block';$('exportLink').style.display='none';
- const ac=ensureAudio();musicDest=ac.createMediaStreamDestination();
+ let ac;try{ac=ensureAudio();}catch(e){toast('অডিও চালু হয়নি — আবার চেষ্টা করুন।');exporting=false;btn.disabled=false;btn.textContent='⬇ ভিডিও এক্সপোর্ট করুন';return;}
+ musicDest=ac.createMediaStreamDestination();
  const stream=cv.captureStream(30);
  musicDest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
- // voice into mix
- const va=$('voiceAudio');let voiceSrc=null;
- if(va.src&&va.dataset.ready){try{voiceSrc=ac.createMediaElementSource(va);voiceSrc.connect(musicDest);}catch(e){}}
- const mimes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+ // voice into mix via a one-time bus (createMediaElementSource works only once per element)
+ const va=$('voiceAudio');
+ if(va.src&&va.dataset.ready){try{
+   if(!va._bus){va._bus=ac.createGain();ac.createMediaElementSource(va).connect(va._bus);va._bus.connect(ac.destination);}
+   va._bus.connect(musicDest);}catch(e){}}
+ const mimes=['video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
  const mime=mimes.find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||'';
- const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:undefined);
+ let rec;try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:undefined);}
+ catch(e){try{rec=new MediaRecorder(stream);}catch(e2){
+   toast('এই ব্রাউজারে ভিডিও রেকর্ড করা যাচ্ছে না — Chrome ব্যবহার করুন।');
+   musicDest=null;exporting=false;btn.disabled=false;btn.textContent='⬇ ভিডিও এক্সপোর্ট করুন';return;}}
  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
  const tot=totalDur();
  const done=new Promise(res=>rec.onstop=res);
  rec.start(250);startPlay();
+ const t0=Date.now();let stopped=false;
  const iv=setInterval(()=>{const pc=Math.min(100,Math.round(curT/tot*100));
-  $('exportProg').value=pc;$('exportStatus').textContent='রেন্ডার হচ্ছে… '+bn(pc)+'% ('+curT.toFixed(1)+' / '+tot.toFixed(1)+' সেকেন্ড) — এই ট্যাব খোলা রাখুন।';
-  if(!playing&&curT>=tot-0.05){clearInterval(iv);setTimeout(()=>{try{rec.stop();}catch(e){}},350);}},200);
+  $('exportProg').value=pc;$('exportStatus').textContent='রেন্ডার হচ্ছে… '+bn(pc)+'% ('+curT.toFixed(1)+' / '+tot.toFixed(1)+' সেকেন্ড) — এই ট্যাব খোলা রাখুন, অন্য অ্যাপে যাবেন না।';
+  const finished=(!playing&&curT>=tot-0.05)||Date.now()-t0>(tot+4)*1000;
+  if(finished&&!stopped){stopped=true;clearInterval(iv);stopPlay();setTimeout(()=>{try{if(rec.state!=='inactive')rec.stop();}catch(e){}},350);}},200);
  await done;clearInterval(iv);
  const type=rec.mimeType||mime||'video/webm';
  const ext=type.includes('mp4')?'mp4':'webm';
@@ -645,8 +660,9 @@ async function exportVideo(){
  link.download=(P.title||'lcz-one-ai-video').replace(/[^\w\u0980-\u09FF-]+/g,'-')+'.'+ext;
  link.textContent='⬇ তৈরি ভিডিও নামান ('+(blob.size/1048576).toFixed(2)+' MB, '+ext.toUpperCase()+')';
  link.style.display='inline-block';
- $('exportProg').value=100;$('exportStatus').textContent='হয়ে গেছে! নিচের বাটনে ভিডিও নামান।';
+ $('exportProg').value=100;$('exportStatus').textContent='হয়ে গেছে! নিচের বাটনে ভিডিও নামান। (iPhone-এ ভিডিও খুললে Share → Save Video করুন।)';
  btn.disabled=false;btn.textContent='⬇ ভিডিও এক্সপোর্ট করুন';
+ if(va._bus){try{va._bus.disconnect(musicDest);}catch(e){}}
  musicDest=null;exporting=false;curT=0;drawFrame();
  toast('ভিডিও তৈরি হয়েছে।');
 }
@@ -664,7 +680,7 @@ function saveProject(){syncFromUI(true);
  const rec={title:P.title,savedAt:Date.now(),data:JSON.parse(JSON.stringify(P))};
  if(i>=0)list[i]=rec;else list.unshift(rec);
  store.set(projKey(),list);store.set(draftKey(),P);
- toast('প্রজেক্ট সেভ হয়েছে: '+P.title);}
+ toast(i>=0?'প্রজেক্ট আপডেট হয়েছে: '+P.title:'প্রজেক্ট সেভ হয়েছে: '+P.title);}
 function renderProjects(){const list=store.get(projKey(),[]);const el=$('projList');
  if(!list.length){el.innerHTML='<div class="card"><p class="mut">এখনো কোনো প্রজেক্ট সেভ হয়নি। টাইমলাইন ধাপে “প্রজেক্ট সেভ করুন” চাপুন।</p></div>';return;}
  el.innerHTML=list.map((p,i)=>'<div class="proj"><div><b>'+esc(p.title)+'</b><br><span class="mut">'
@@ -712,13 +728,12 @@ function engAuto(){download('auto-editor-command.txt','LCZ ONE AI — Auto-Edito
 function renderAll(){renderSteps();renderScenes();renderPoseAll();renderTimeline();updateTotals();drawFrame();}
 ['projTitle','script'].forEach(id=>$(id).addEventListener('input',()=>{syncFromUI(true);store.set(draftKey(),P);drawFrame();}));
 (function init(){
+ P.scenes=[{text:'আসসালামু আলাইকুম! LCZ ONE AI-তে স্বাগতম।',dur:3.5,pose:'wave',bg:'sky'}];
+ drawFrame();
  const ses=store.get('lcz_session',null);
  $('loading').style.display='none';
  if(ses&&ses.user){enterAs(ses.user,ses.name);}
  else{$('auth').style.display='flex';}
- // draw a placeholder frame behind auth-free state
- P.scenes=[{text:'আসসালামু আলাইকুম! LCZ ONE AI-তে স্বাগতম।',dur:3.5,pose:'wave',bg:'sky'}];
- drawFrame();
 })();
 </script>
 </body>
