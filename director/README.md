@@ -55,3 +55,9 @@ honest with yourself: on public GitHub Pages the code **cannot be fully
 hidden** — anyone can view the page source of a static site. Minification
 only makes it less readable. Real code protection needs a server backend
 that keeps the logic off the client.
+
+## Update — Prompt Studio
+- **Prompt Studio** (first menu item): write an idea or paste a script (English/Bangla), pick type (Ad/Story/Product/Education), length (15/30/60s), size (9:16/16:9/1:1) and theme, then **Generate Video** — script, scenes, headlines, captions, animated character and karaoke captions are created automatically. Scenes are editable, browser voice previews, recorded/uploaded voice + generated music go into the export (👑 10).
+- **AI Improve** buttons in Prompt Studio and AI Director expand short ideas/directions.
+- AI Director understands style presets: viral, professional, beautiful, clear, 3D look, add music.
+- Honest limit: template intelligence in the browser; true AI video generation (cinematic 3D characters) needs a server/API later.
