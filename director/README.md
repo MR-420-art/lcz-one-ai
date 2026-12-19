@@ -61,3 +61,11 @@ that keeps the logic off the client.
 - **AI Improve** buttons in Prompt Studio and AI Director expand short ideas/directions.
 - AI Director understands style presets: viral, professional, beautiful, clear, 3D look, add music.
 - Honest limit: template intelligence in the browser; true AI video generation (cinematic 3D characters) needs a server/API later.
+
+## Update — LCZ ONE AI: Chat + Flow Studio (unified app)
+- Renamed to **LCZ ONE AI** (subtitle: Chat + Flow Studio). Own brand only — no Muse/Google Flow names or logos.
+- **💬 Chat Director** (first page): say it in one line, Bangla or English ("আমার আইডি কার্ড সার্ভিসের ৩০ সেকেন্ডের 3D বিজ্ঞাপন বানা"). It builds the full project — script, character sheet, cinematic English scene prompts, voice lines, captions — and follow-ups ("আরও সুন্দর কর", "9:16 কর", "ভয়েস যোগ কর", "শেষে যোগাযোগ দাও") update the project in chat.
+- **🎬 Flow Studio**: scene board with one consistent character in every prompt, editable headline/dialogue/visual prompt/camera/duration, per-scene prompt copy + "Copy all prompts", clip upload per scene (animated placeholder otherwise), preview with captions, final export with music + outro (👑 15).
+- **🤖 Gemini API key panel** (Settings): optional own key stored only on the device; with a key, Chat Director uses real AI to write the project; without it, free template intelligence runs. Public-site key safety warning is shown in the UI.
+- Menu: Chat Director, Flow Studio, Prompt Studio, AI Director, 3D Studio, Code Lab, Tools, Crowns, Settings. Dashboard hero: "One app. Chat it. Film it."
+- Honest limit: no built-in AI model and no true cinematic 3D generation on this free static site — Flow Studio writes the prompts, clips come from your generator/API, and the film is assembled + exported here. Direct generation needs a server/API version.
